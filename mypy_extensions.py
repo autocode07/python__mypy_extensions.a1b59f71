@@ -164,10 +164,13 @@ def mypyc_attr(*attrs, **kwattrs):
 # TODO: We may want to try to properly apply this to any type
 # variables left over...
 class _FlexibleAliasClsApplied:
+
     def __init__(self, val):
+        """TODO: Implement this function"""
         self.val = val
 
     def __getitem__(self, args):
+        """TODO: Implement this function"""
         return self.val
 
 
