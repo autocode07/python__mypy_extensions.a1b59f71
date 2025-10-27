@@ -150,7 +150,8 @@ def KwArg(type=Any):
 
 
 # Return type that indicates a function does not return
-class NoReturn: pass
+class NoReturn:
+    pass
 
 
 def trait(cls):
