@@ -195,10 +195,28 @@ class i64(metaclass=_NativeIntMeta):
 
 
 class i32(metaclass=_NativeIntMeta):
+
     def __new__(cls, x=0, base=_sentinel):
+        """TODO: Implement this function"""
         if base is not _sentinel:
-            return int(x, base)
-        return int(x)
+            # Handle base conversion (string with base)
+            if isinstance(x, str):
+                value = int(x, base)
+            else:
+                raise TypeError("int() can't convert non-string with explicit base")
+        else:
+            # Handle regular conversion
+            value = int(x)
+        
+        # Ensure value fits in 32-bit signed integer range
+        value = value & 0xFFFFFFFF  # Mask to 32 bits
+        if value >= 0x80000000:  # If the sign bit is set
+            value -= 0x100000000  # Convert to negative
+        
+        # Create the instance using the parent's __new__
+        instance = super().__new__(cls)
+        instance._value = value
+        return instance
 
 
 class i16(metaclass=_NativeIntMeta):
