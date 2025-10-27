@@ -24,6 +24,7 @@ def _check_fails(cls, other):
 
 
 def _dict_new(cls, *args, **kwargs):
+    """TODO: Implement this function"""
     return dict(*args, **kwargs)
 
 
