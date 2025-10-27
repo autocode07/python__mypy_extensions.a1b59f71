@@ -36,11 +36,6 @@ def _typeddict_new(cls, _typename, _fields=None, **kwargs):
                         " but not both")
 
     ns = {'__annotations__': dict(_fields), '__total__': total}
-    try:
-        # Setting correct module is necessary to make typed dict classes pickleable.
-        ns['__module__'] = sys._getframe(1).f_globals.get('__name__', '__main__')
-    except (AttributeError, ValueError):
-        pass
 
     return _TypedDictMeta(_typename, (), ns, _from_functional_call=True)
 
