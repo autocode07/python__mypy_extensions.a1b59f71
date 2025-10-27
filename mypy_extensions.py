@@ -180,8 +180,10 @@ FlexibleAlias = _FlexibleAliasCls()
 
 
 class _NativeIntMeta(type):
+
     def __instancecheck__(cls, inst):
-        return isinstance(inst, int)
+        """TODO: Implement this function"""
+        return type(inst) is int
 
 
 _sentinel = object()
