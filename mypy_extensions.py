@@ -189,6 +189,7 @@ _sentinel = object()
 
 class i64(metaclass=_NativeIntMeta):
     def __new__(cls, x=0, base=_sentinel):
+        """TODO: Implement this function"""
         if base is not _sentinel:
             return int(x, base)
         return int(x)
