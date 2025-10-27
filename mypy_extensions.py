@@ -172,8 +172,10 @@ class _FlexibleAliasClsApplied:
 
 
 class _FlexibleAliasCls:
+
     def __getitem__(self, args):
-        return _FlexibleAliasClsApplied(args[-1])
+        """TODO: Implement this function"""
+        return _FlexibleAliasClsApplied(args)
 
 
 FlexibleAlias = _FlexibleAliasCls()
