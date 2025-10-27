@@ -209,7 +209,9 @@ class i16(metaclass=_NativeIntMeta):
 
 
 class u8(metaclass=_NativeIntMeta):
+
     def __new__(cls, x=0, base=_sentinel):
+        """TODO: Implement this function"""
         if base is not _sentinel:
             return int(x, base)
         return int(x)
