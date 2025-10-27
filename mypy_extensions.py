@@ -154,6 +154,7 @@ class NoReturn: pass
 
 
 def trait(cls):
+    """TODO: Implement this function"""
     return cls
 
 
